@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { BellOff, Clock, Microscope, Stethoscope, Target, TriangleAlert } from 'lucide-react';
 import { api } from '../api';
-import { FAULT_COLORS, fmtDur } from '../util';
+import { fmtDur } from '../util';
+import SoftBars from './SoftBars';
 
 // Simple view of the validation page: four plain results, one chart and the
 // honest limits, including the real-flight result. Every number is read from
@@ -53,19 +53,8 @@ export default function SimpleResults({ r, leadByType }) {
       <div className="grid g-wide mt">
         <div className="panel">
           <div className="panel-title"><Clock size={15} /> Warning time for each kind of problem</div>
-          <div style={{ height: 250 }}>
-            <ResponsiveContainer>
-              <BarChart data={data} margin={{ top: 22, right: 10, left: -10 }}>
-                <XAxis dataKey="plain" />
-                <YAxis tickFormatter={(v) => `${v}m`} />
-                <Tooltip cursor={{ fill: 'rgba(255,255,255,.04)' }} content={({ active, payload }) => (active && payload?.length
-                  ? <div className="tt">{payload[0].payload.plain}: about <b>{fmtDur(payload[0].payload.lead_min * 60)}</b> of warning</div> : null)} />
-                <Bar isAnimationActive={false} dataKey="lead_min" radius={[4, 4, 0, 0]} label={{ position: 'top', fill: 'var(--text-2)', fontSize: 11, formatter: (v) => fmtDur(v * 60) }}>
-                  {data.map((d) => <Cell key={d.key} fill={FAULT_COLORS[d.key]} />)}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          <SoftBars data={data} value={(d) => d.lead_min} label={(d) => d.plain} format={(v) => fmtDur(v * 60)}
+            ariaLabel="Typical warning time for each kind of problem" />
           <div className="plain-note">Slow problems like oil loss are spotted many minutes early. A spark-plug failure happens within about two minutes, so there is little time to warn.</div>
         </div>
 

@@ -2,19 +2,24 @@
 // only, no axis lines, mono tick labels) live in index.css; these are the values
 // components pass as props.
 export const CHART = {
-  grid: 'rgba(214, 224, 234, .08)',
-  threshold: 'rgba(214, 224, 234, .35)',
+  grid: 'rgba(255, 255, 255, .08)',
+  threshold: 'rgba(255, 255, 255, .4)',
+  // Reference lines and the 'expected' series: the text ink, so they read on the glass
+  ink: 'var(--text-1)',
+  cursor: 'rgba(255, 255, 255, .05)',
   thresholdDash: '4 4',
   strokeWidth: 1.75,
-  tick: { fill: '#c0b8cc', fontSize: 11, fontFamily: 'var(--font-mono)' },
+  tick: { fill: '#b9b0c2', fontSize: 11, fontFamily: 'var(--font-mono)' },
   drawInMs: 700,
 };
 
-// Sequential heatmap scale for magnitude: #22102e -> #f6a623 (t in 0..1).
-const LO = [34, 16, 46];
-const HI = [246, 166, 35];
+// Sequential heatmap scale for magnitude, one hue dark to light:
+// #2c2138 plum -> #f0a36b copper (t in 0..1).
+const LO = [44, 33, 56];
+const HI = [240, 163, 107];
 export const heatScale = (t) => {
   const k = Math.max(0, Math.min(1, t));
   return `rgb(${LO.map((c, i) => Math.round(c + (HI[i] - c) * k)).join(',')})`;
 };
-export const onHeat = (t) => (t > 0.55 ? '#1c0d26' : 'var(--text-1)');
+// Dark ink on the bright half of the scale, white on the dark half.
+export const onHeat = (t) => (t > 0.55 ? '#1a1222' : '#f6f2f7');

@@ -7,8 +7,9 @@ export const FAULT_SHORT = {
   none: 'Not diagnosed',
 };
 
-// Series colours sit in the validated lightness band for the plum glass surface
-// (#241650). The fault set's closest pair is CVD dE 6.6, so its charts always label each fault.
+// Series colours from the palette previously validated for the dark plum glass
+// surface (closest fault-set CVD pair dE 6.6), so charts always label each fault.
+// Re-run the dataviz validator against the dark glass if these change.
 export const FAULT_COLORS = {
   lubrication: '#C08811',
   cooling_degradation: '#03AF73',
@@ -67,7 +68,7 @@ export const SENSOR_LABEL = {
   egt_1: 'EGT 1', egt_2: 'EGT 2', egt_3: 'EGT 3', egt_4: 'EGT 4', cht_spread: 'CHT spread', egt_spread: 'EGT spread',
 };
 
-// Detector identity colours for comparison charts: first three slots of the
-// validated palette on the plum glass surface (CVD dE >= 10, contrast >= 3:1).
+// Detector identity colours for comparison charts, from the palette previously
+// validated on the dark plum glass (CVD dE >= 10, contrast >= 3:1).
 export const METHOD_COLORS = { ml: '#4892FD', cusum: '#DE7200', twin: '#03AF73' };
 export const METHOD_LABEL = { ml: 'ML ensemble', twin: 'Bayesian twin', cusum: 'CUSUM' };

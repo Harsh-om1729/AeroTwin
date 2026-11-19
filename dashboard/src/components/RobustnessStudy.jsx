@@ -23,7 +23,7 @@ function Tip({ active, payload, label, fmt }) {
   );
 }
 
-const PANEL = '#2e1a3c';
+const PANEL = '#2a2036'; // ring around markers, matching the dark glass
 
 // One shared legend for the small multiples: swatch + name in text ink
 function MethodLegend({ methods = ORDER }) {

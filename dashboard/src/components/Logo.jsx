@@ -8,8 +8,8 @@ export default function Logo() {
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6a623" />
-          <stop offset="1" stopColor="#d6e0ea" />
+          <stop offset="0" stopColor="#e0874f" />
+          <stop offset="1" stopColor="#a8677a" />
         </linearGradient>
       </defs>
       <g fill={`url(#${id})`}>

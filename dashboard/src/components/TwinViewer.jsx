@@ -413,7 +413,7 @@ export default function TwinViewer({ timeline, truth, title, subtitle, autoplay 
                 {truthLines}
                 {alertVisible && <ReferenceLine x={firstAlert.t} stroke="var(--accent)" label={{ value: 'first alert', fill: 'var(--accent)', fontSize: 10, position: 'insideBottomLeft' }} />}
                 <Tooltip content={<ChartTip />} />
-                <Line dataKey="hi" name="HI raw" stroke="rgba(214, 224, 234, .45)" dot={false} strokeWidth={1} isAnimationActive={false} />
+                <Line dataKey="hi" name="HI raw" stroke="rgba(255, 255, 255, .35)" dot={false} strokeWidth={1} isAnimationActive={false} />
                 <Area dataKey="hi_smooth" name="HI" stroke="var(--accent)" fill="url(#hig)" strokeWidth={2.5} dot={false} isAnimationActive={false} />
               </ComposedChart>
             </ResponsiveContainer>
@@ -434,13 +434,13 @@ export default function TwinViewer({ timeline, truth, title, subtitle, autoplay 
                 {['IF', 'PCA', 'LSTM'].map((m) => (
                   <Line key={m} dataKey={m} name={{ IF: 'Isolation Forest', PCA: 'PCA-SPE', LSTM: 'LSTM-AE' }[m]} stroke={MODEL_COLORS[m]} dot={false} strokeWidth={1.4} strokeOpacity={0.8} isAnimationActive={false} />
                 ))}
-                <Line dataKey="fused" name="Fused" stroke="#fff" dot={false} strokeWidth={2.2} isAnimationActive={false} />
+                <Line dataKey="fused" name="Fused" stroke="var(--text-1)" dot={false} strokeWidth={2.2} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
           <div className="method-legend">
             {[['IF', 'Isolation Forest'], ['PCA', 'PCA-SPE'], ['LSTM', 'LSTM-AE']].map(([k, l]) => <span key={k}><i style={{ background: MODEL_COLORS[k] }} />{l}</span>)}
-            <span><i style={{ background: '#fff' }} />Fused</span>
+            <span><i style={{ background: 'var(--text-1)' }} />Fused</span>
           </div>
         </div>}
       </div>
@@ -469,7 +469,7 @@ export default function TwinViewer({ timeline, truth, title, subtitle, autoplay 
                     <Line key={c} dataKey={`${sig.cyl}_${c}`} name={`Cyl ${c}`} stroke={CYL_COLORS[c - 1]} dot={false} strokeWidth={1.6} isAnimationActive={false} />
                   ))
                   : <Line dataKey={sig.key} name="Measured" stroke="var(--accent)" dot={false} strokeWidth={2} isAnimationActive={false} />}
-                <Line dataKey={`exp_${sig.exp}`} name="Healthy twin" stroke="#fff" strokeDasharray="5 4" dot={false} strokeWidth={1.6} isAnimationActive={false} />
+                <Line dataKey={`exp_${sig.exp}`} name="Healthy twin" stroke="var(--text-1)" strokeDasharray="5 4" dot={false} strokeWidth={1.6} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

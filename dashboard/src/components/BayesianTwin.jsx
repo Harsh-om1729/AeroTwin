@@ -132,7 +132,7 @@ export default function BayesianTwin({ timeline, idx, truth, showTruth, maxT }) 
                 <Area dataKey="band" stroke="none" fill="var(--warn)" fillOpacity={0.18} isAnimationActive={false} connectNulls={false} />
                 <Area dataKey="band50" stroke="none" fill="var(--warn)" fillOpacity={0.3} isAnimationActive={false} connectNulls={false} />
                 <Line dataKey="p50" stroke="var(--warn)" strokeWidth={2} dot={false} isAnimationActive={false} connectNulls={false} />
-                {hasTruth && <Line dataKey="true" stroke="#fff" strokeDasharray="5 4" strokeWidth={1.4} dot={false} isAnimationActive={false} />}
+                {hasTruth && <Line dataKey="true" stroke="var(--text-1)" strokeDasharray="5 4" strokeWidth={1.4} dot={false} isAnimationActive={false} />}
               </ComposedChart>
             </ResponsiveContainer>
           </div>

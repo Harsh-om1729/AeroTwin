@@ -54,10 +54,10 @@ export default function TwinValidation({ twin }) {
                 <CartesianGrid vertical={false} />
                 <XAxis dataKey="fault" />
                 <YAxis tickFormatter={(v) => `${v}s`} />
-                <Tooltip cursor={{ fill: 'rgba(255,255,255,.03)' }} content={<Tip fmt={(p) => <>{p.fault}<br />twin <b>{fmtDur(p.twin)}</b> · ML <b>{fmtDur(p.ml)}</b></>} />} />
+                <Tooltip cursor={{ fill: 'rgba(255, 255, 255, .05)' }} content={<Tip fmt={(p) => <>{p.fault}<br />twin <b>{fmtDur(p.twin)}</b> · ML <b>{fmtDur(p.ml)}</b></>} />} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Bar isAnimationActive={false} dataKey="twin" name="Bayesian twin" fill="var(--accent-2)" radius={[4, 4, 0, 0]} />
-                <Bar isAnimationActive={false} dataKey="ml" name="ML ensemble" fill="#9c93a8" radius={[4, 4, 0, 0]} />
+                <Bar isAnimationActive={false} dataKey="ml" name="ML ensemble" fill="#857f90" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -75,7 +75,7 @@ export default function TwinValidation({ twin }) {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="nominal" type="number" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} label={{ value: 'nominal interval', position: 'insideBottom', offset: -2, fill: 'var(--text-3)', fontSize: 11 }} />
                 <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v) => `${v}%`} />
-                <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 100, y: 100 }]} stroke="#fff" strokeDasharray="4 3" />
+                <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 100, y: 100 }]} stroke="var(--text-1)" strokeDasharray="4 3" />
                 <Tooltip content={<Tip fmt={(p) => <>{p.nominal}% interval contains truth <b>{p.empirical.toFixed(1)}%</b> of the time</>} />} />
                 <Line isAnimationActive={false} dataKey="empirical" stroke="var(--accent-2)" strokeWidth={2} dot={false} />
                 <Scatter isAnimationActive={false} data={calib.slice(1, -1)} dataKey="empirical" fill="var(--accent-2)" />
@@ -125,7 +125,7 @@ export default function TwinValidation({ twin }) {
               <Area isAnimationActive={false} dataKey="b90" name="90% interval" stroke="none" fill="var(--warn)" fillOpacity={0.18} />
               <Area isAnimationActive={false} dataKey="b50" name="50% interval" stroke="none" fill="var(--warn)" fillOpacity={0.32} />
               <Line isAnimationActive={false} dataKey="p50" name="twin median" stroke="var(--warn)" strokeWidth={2} dot={false} />
-              <Line isAnimationActive={false} dataKey="true" name="true RUL (hidden)" stroke="#fff" strokeDasharray="5 4" strokeWidth={1.4} dot={false} />
+              <Line isAnimationActive={false} dataKey="true" name="true RUL (hidden)" stroke="var(--text-1)" strokeDasharray="5 4" strokeWidth={1.4} dot={false} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>

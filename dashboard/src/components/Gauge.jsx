@@ -35,7 +35,7 @@ export default function Gauge({ label, value, unit, min, max, bands = [], expect
     <div className="panel" style={{ padding: '12px 10px 10px', textAlign: 'center' }}>
       <svg viewBox="0 0 140 112" style={{ width: '100%', maxWidth: 180 }}>
         {bandArcs}
-        <path d={arc(START, START + SWEEP)} stroke="var(--bg-2)" strokeWidth="9" fill="none" strokeLinecap="round" />
+        <path d={arc(START, START + SWEEP)} stroke="var(--track)" strokeWidth="9" fill="none" strokeLinecap="round" />
         <path
           d={arc(START, Math.max(START + 0.5, ang(v)))}
           stroke={color}
@@ -45,7 +45,7 @@ export default function Gauge({ label, value, unit, min, max, bands = [], expect
           style={{ filter: `drop-shadow(0 0 4px ${color})`, transition: 'all .25s' }}
         />
         {expected != null && (
-          <line x1={ex1} y1={ey1} x2={ex2} y2={ey2} stroke="#fff" strokeWidth="2.5" strokeLinecap="round">
+          <line x1={ex1} y1={ey1} x2={ex2} y2={ey2} stroke="var(--text-1)" strokeWidth="2.5" strokeLinecap="round">
             <title>Healthy twin expects {expected.toFixed(decimals)} {unit}</title>
           </line>
         )}

@@ -11,6 +11,7 @@ import XaiValidation from '../components/XaiValidation';
 import RobustnessStudy from '../components/RobustnessStudy';
 import RealFlights from '../components/RealFlights';
 import SimpleResults from '../components/SimpleResults';
+import SoftBars from '../components/SoftBars';
 import { useSimple } from '../ui/viewContext';
 import { heatScale, onHeat } from '../ui/chartTheme';
 import { FAULT_COLORS, FAULT_SHORT, clock, fmtDur, pct } from '../util';
@@ -150,7 +151,7 @@ export default function Validation({ results, error }) {
                 <CartesianGrid horizontal={false} />
                 <XAxis type="number" scale="log" domain={[0.005, 2]} ticks={[0.01, 0.1, 1]} allowDataOverflow />
                 <YAxis type="category" dataKey="model" width={110} />
-                <Tooltip cursor={{ fill: 'rgba(255,255,255,.03)' }} content={<Tip fmt={(p) => <>{p.model}: <b>{p.false_alarm_events}</b> events · {p.false_alarms_per_fh.toFixed(3)} / FH</>} />} />
+                <Tooltip cursor={{ fill: 'rgba(255, 255, 255, .05)' }} content={<Tip fmt={(p) => <>{p.model}: <b>{p.false_alarm_events}</b> events · {p.false_alarms_per_fh.toFixed(3)} / FH</>} />} />
                 <Bar isAnimationActive={false} baseValue={0.005} dataKey="false_alarms_per_fh" radius={[0, 4, 4, 0]} label={{ position: 'right', fill: 'var(--text-2)', fontSize: 11, formatter: (v) => v.toFixed(3) }}>
                   {r.ablation.map((a) => <Cell key={a.model} fill={a === fused ? 'var(--ok)' : 'var(--crit)'} fillOpacity={a === fused ? 1 : 0.7} />)}
                 </Bar>
@@ -190,20 +191,9 @@ export default function Validation({ results, error }) {
         </div>
         <div className="panel">
           <div className="panel-title"><Clock size={15} /> Per fault type: detection & median warning time</div>
-          <div style={{ height: 270 }}>
-            <ResponsiveContainer>
-              <BarChart data={leadByType} margin={{ top: 10, right: 10, left: -10 }}>
-                <CartesianGrid vertical={false} />
-                <XAxis dataKey="fault" />
-                <YAxis yAxisId="l" label={{ value: 'warning (min)', angle: -90, position: 'insideLeft', offset: 20, fill: 'var(--text-3)', fontSize: 11 }} />
-                <YAxis yAxisId="r" orientation="right" domain={[0, 100]} hide />
-                <Tooltip cursor={{ fill: 'rgba(255,255,255,.03)' }} content={<Tip fmt={(p) => <>{p.fault}<br />detected <b>{p.detection.toFixed(0)}%</b> · median warning <b>{fmtDur(p.lead_min * 60)}</b></>} />} />
-                <Bar isAnimationActive={false} yAxisId="l" dataKey="lead_min" radius={[4, 4, 0, 0]} label={{ position: 'top', fill: 'var(--text-2)', fontSize: 11, formatter: (v) => fmtDur(v * 60) }}>
-                  {leadByType.map((d) => <Cell key={d.key} fill={FAULT_COLORS[d.key]} />)}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          <SoftBars data={leadByType} value={(d) => d.lead_min} label={(d) => d.fault} format={(v) => fmtDur(v * 60)} height={230}
+            sub={(d) => <>{fmtDur(d.lead_min * 60)}<br />{d.detection.toFixed(0)}% detected</>}
+            ariaLabel="Median warning time per fault type" />
           <div className="dim" style={{ fontSize: 11.5 }}>
             Fast faults (misfire reaches functional failure ~100 s after onset) leave little warning time; slow faults
             (lubrication) are flagged many minutes ahead. Warning time is measured to the simulator&apos;s failure threshold.
@@ -238,7 +228,7 @@ export default function Validation({ results, error }) {
                 <XAxis type="number" dataKey="t" name="true" domain={[0, Math.ceil(rulMax)]} label={{ value: 'true RUL (min)', position: 'insideBottom', offset: -2, fill: 'var(--text-3)', fontSize: 11 }} />
                 <YAxis type="number" dataKey="p" name="predicted" domain={[0, Math.ceil(rulMax)]} />
                 <ZAxis range={[14, 14]} />
-                <ReferenceLine segment={[{ x: 0, y: 0 }, { x: Math.ceil(rulMax), y: Math.ceil(rulMax) }]} stroke="#fff" strokeDasharray="4 3" />
+                <ReferenceLine segment={[{ x: 0, y: 0 }, { x: Math.ceil(rulMax), y: Math.ceil(rulMax) }]} stroke="var(--text-1)" strokeDasharray="4 3" />
                 <Tooltip content={<Tip fmt={(p) => <>{FAULT_SHORT[p.ft]}<br />true <b>{p.t.toFixed(1)}</b> min · predicted <b>{p.p.toFixed(1)}</b> min</>} />} />
                 {Object.keys(FAULT_COLORS).map((ft) => (
                   <Scatter isAnimationActive={false} key={ft} data={r.rul_scatter.filter((x) => x.fault_type === ft).map((x) => ({ t: x.true_s / 60, p: x.pred_s / 60, ft }))} fill={FAULT_COLORS[ft]} fillOpacity={0.7} />
@@ -259,7 +249,7 @@ export default function Validation({ results, error }) {
                 <CartesianGrid vertical={false} />
                 <XAxis dataKey="bin" interval={3} tick={{ fontSize: 10 }} />
                 <YAxis scale="log" domain={[1, 'auto']} allowDataOverflow />
-                <Tooltip cursor={{ fill: 'rgba(255,255,255,.03)' }} content={<Tip fmt={(p) => <>HI {p.bin}: <b>{p.count}</b> windows</>} />} />
+                <Tooltip cursor={{ fill: 'rgba(255, 255, 255, .05)' }} content={<Tip fmt={(p) => <>HI {p.bin}: <b>{p.count}</b> windows</>} />} />
                 <Bar isAnimationActive={false} dataKey="count" radius={[3, 3, 0, 0]}>
                   {r.healthy_hi_hist.map((b, i) => <Cell key={b.bin} fill={i < 10 ? 'var(--crit)' : i < 16 ? 'var(--warn)' : 'var(--ok)'} />)}
                 </Bar>
