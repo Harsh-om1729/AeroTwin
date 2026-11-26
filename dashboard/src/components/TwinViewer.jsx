@@ -195,15 +195,17 @@ export default function TwinViewer({ timeline, truth, title, subtitle, autoplay 
   const maxScore = diag ? Math.max(...Object.values(diag.scores), 1) : 1;
   const sig = SIGNALS[signal];
   const evNow = events.filter((e) => e.i <= idx).reverse();
-  // Explanation shown: this window's, or (while health is still degraded) the
-  // most recent flagged window. Raw per-window HI can briefly bounce above 80
-  // inside a degraded stretch, which would otherwise blank the panel.
-  let xaiRow = cur.xai ? cur : null;
-  if (!xaiRow && (cur.hi_smooth < 80 || cur.alert)) {
-    for (let k = idx - 1; k >= Math.max(0, idx - 30); k -= 1) {
-      if (timeline[k].xai) { xaiRow = timeline[k]; break; }
-    }
-  }
+  // Explanation shown: this window's, or else the most recent flagged window
+  // so far. Individual windows flag and un-flag from one step to the next, so
+  // only showing the current one made the panel jump between the full
+  // explanation and the empty message during playback. The panel labels a
+  // held explanation with its time.
+  const lastXai = useMemo(() => {
+    const out = [];
+    for (let i = 0; i < timeline.length; i += 1) out.push(timeline[i].xai ? i : (out[i - 1] ?? -1));
+    return out;
+  }, [timeline]);
+  const xaiRow = lastXai[Math.min(idx, n - 1)] >= 0 ? timeline[lastXai[Math.min(idx, n - 1)]] : null;
   // Pop-up notifications: derived from playback position, so each event
   // shows for ~4 s of wall time while the replay runs past it.
   const toastSpan = SPEEDS[speed].wps * 4;

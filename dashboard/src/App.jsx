@@ -69,7 +69,7 @@ export default function App() {
       <div className="loading">
         <div>
           <div style={{ color: 'var(--crit)', fontWeight: 700, fontSize: 18 }}>Cannot reach the AeroTwin backend</div>
-          <div className="muted" style={{ marginTop: 8 }}>Start it with <span className="mono">./run.sh</span> (or <span className="mono">python3 -m uvicorn backend.main:app --port 8000</span>).</div>
+          <div className="muted" style={{ marginTop: 8 }}>Start it with <span className="mono">./run.sh</span> (or <span className="mono">python3 -m uvicorn backend.main:app --port 6001</span>).</div>
           <div className="dim mono" style={{ marginTop: 8, fontSize: 12 }}>{error}</div>
           <button className="btn mt" onClick={() => window.location.reload()}>Retry</button>
         </div>
@@ -123,7 +123,7 @@ export default function App() {
           <div className="sys-desc">Predictive health monitoring for MALE-UAV aero-piston engines (Rotax 912 class).</div>
         </div>
       </aside>
-      <main className="main">{fleet && booted && !error && <ViewSwitch />}<div key={`${page}/${sel || ''}/${fleet && booted ? 1 : 0}`} className="page-anim">{content}</div></main>
+      <main className="main">{fleet && booted && !error && <ViewSwitch />}<div key={`${page}/${page === 'copilot' ? sel || '' : ''}/${fleet && booted ? 1 : 0}`} className="page-anim">{content}</div></main>
     </div>
     </ViewProvider>
   );

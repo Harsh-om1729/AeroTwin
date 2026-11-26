@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     // dev mode: forward API + WebSocket calls to the FastAPI backend
     proxy: {
-      '/api': { target: 'http://localhost:8000', ws: true },
+      '/api': { target: 'http://localhost:6001', ws: true },
     },
   },
 })

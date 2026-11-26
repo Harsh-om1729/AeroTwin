@@ -522,7 +522,7 @@ har failure case).
 ### 19.4 Chalana kaise hai
 ```bash
 cd aero-digital-twin
-./run.sh               # sab install/generate/build karke http://localhost:8000 kholta hai
+./run.sh               # sab install/generate/build karke http://localhost:6001 kholta hai
 ./run.sh --retrain     # models dobara train
 python3 -m pytest -q   # tests
 python3 -m aerotwin.evaluation.gap_study   # robustness study (~5 min)

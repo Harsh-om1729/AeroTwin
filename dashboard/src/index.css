@@ -166,7 +166,7 @@ button { font-family: inherit; }
     radial-gradient(circle 96px at 88% 40%, #c2549f 0%, #cc7398 45%, #d29a78 98%, transparent 100%),
     radial-gradient(circle 84px at 9% 62%, #8552cf 0%, #a865b6 50%, #c08280 98%, transparent 100%),
     radial-gradient(circle 64px at 50% 44%, #cf6e3c 0%, #d8875c 55%, #dfa27c 97%, transparent 100%);
-  opacity: .8; }
+  opacity: .35; }
 .kpi-grid > .glass-tile.kpi { --blur: 26px;
   background:
     var(--grain),
@@ -179,14 +179,13 @@ button { font-family: inherit; }
 
 /* ---------------- Aircraft cards (plan §7) ---------------- */
 .fleet-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
-.fleet-card { display: flex; flex-direction: column; gap: 16px; padding: 20px; cursor: pointer; overflow: hidden;
-  transition: transform var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
+.fleet-card { display: flex; flex-direction: column; gap: 16px; padding: 20px; cursor: pointer; overflow: hidden; }
 .fleet-card.s-CAUTION, .fleet-card.s-NOGO {
   background: radial-gradient(70% 55% at 100% 0%, color-mix(in srgb, var(--status) var(--amb, 10%), transparent), transparent 70%), var(--sheen), var(--glass-2); }
 .fleet-card.s-NOGO { --amb: 14%; }
 .fleet-card.s-CAUTION::before, .fleet-card.s-NOGO::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--status); opacity: .8; }
 .fleet-card.s-NOGO::after { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 2px; border-radius: 0 2px 2px 0; background: var(--status); }
-.fleet-card:active { transform: translateY(0) scale(.995); }
+.fleet-card:active { --lift: 0px; }
 .fc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .fc-id { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
 .fc-meta { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 13px; color: var(--text-2); }
@@ -332,7 +331,10 @@ input[type=range]:disabled { opacity: .45; cursor: default; }
 .xai-model { min-width: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--glass-inset); border: 1px solid var(--line-1); }
 .xai-model .xai-row { grid-template-columns: 74px 1fr 36px; font-size: 12px; }
 .xai-model-head { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; }
-.xai-empty { padding: 6px 0 2px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
+/* Empty state keeps roughly the height of a full explanation, so the panel
+   does not resize the page when the first explanation arrives. */
+.xai-empty { display: grid; place-items: center; min-height: 260px; padding: 6px 0 2px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); text-align: center; }
+.xai-empty > div { max-width: 62ch; }
 .heat { display: grid; gap: 3px; font-size: 11.5px; }
 .heat-head { justify-self: center; padding: 4px 0; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; text-align: center; font-size: 10.5px; color: var(--text-2); }
 .heat-row { display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 12px; color: var(--text-2); }
@@ -612,7 +614,13 @@ a.btn { text-decoration: none; }
 /* Cards tilt toward the pointer in perspective and lift; the glare layer on
    each surface follows the pointer (--mx/--my), like light on a glass slab.
    ui/tilt.js only runs on fine pointers without reduced motion. */
-.fleet-card, .kpi-grid > .glass-tile, .fault-opt, .step4 {
+/* Blurred surfaces (aircraft cards, KPI tiles) only lift: Chrome re-rasterises
+   a backdrop blur on every frame of a 3D rotation, which shows as flicker and
+   shimmering edges. Unblurred cards keep the full perspective tilt. */
+.fleet-card, .kpi-grid > .glass-tile {
+  transform: translate3d(0, var(--lift, 0px), 0);
+  transition: transform 320ms var(--ease-out), box-shadow var(--t-base) ease, border-color var(--t-fast) ease; }
+.fault-opt, .step4 {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
   transition: transform 520ms var(--ease-out), box-shadow var(--t-base) ease, border-color var(--t-fast) ease; }
 .fault-opt, .fault-opt.on { background-image: radial-gradient(130% 90% at var(--mx, 0%) var(--my, 0%), rgba(255, 255, 255, .12), transparent 55%); }

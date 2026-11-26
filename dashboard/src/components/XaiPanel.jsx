@@ -20,21 +20,21 @@ export default function XaiPanel({ row, explained }) {
   const x = explained?.xai;
   const stale = explained && explained !== row;
   return (
-    <div className="panel mt">
+    <div className="panel mt xai-panel">
       <div className="panel-title">
         <ScanSearch size={15} /> Explainable AI: why did the ML ensemble flag this?
         <span className="right dim" style={{ fontSize: 11 }}>sensor-level counterfactual occlusion · each sensor reset to healthy, models re-scored</span>
       </div>
       {!x ? (
-        <div className="xai-empty">
+        <div className="xai-empty"><div>
           The ensemble sees healthy behaviour (Health Index {row.hi_smooth.toFixed(0)}, fused anomaly percentile {row.fused.toFixed(0)}),
           so there is nothing to explain. Explanations appear as soon as the models flag a window.
-        </div>
+        </div></div>
       ) : (
         <div className="grid" style={{ gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,1.6fr)', gap: 22 }}>
           <div>
             <div className="sub-title">Ensemble: share of anomaly evidence per sensor
-              {stale && <span className="dim" style={{ fontWeight: 400 }}> · latest flagged window, T+{clock(explained.t)}</span>}</div>
+              {stale && <span className="dim" style={{ fontWeight: 400 }}> · latest flagged window, T+{clock(explained.t)} (current window HI {row.hi_smooth.toFixed(0)})</span>}</div>
             <Bars data={x.share} color="linear-gradient(90deg, var(--accent), var(--accent-2))" />
             <div className="xai-cf">
               <Lightbulb size={16} color="var(--warn)" style={{ flexShrink: 0, marginTop: 1 }} />

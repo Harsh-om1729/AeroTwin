@@ -1,10 +1,10 @@
 #!/bin/bash
-# Stops AeroTwin (backend on :8000, Vite dev dashboard on :5173), wherever it was started.
+# Stops AeroTwin (backend on :6001, Vite dev dashboard on :5173), wherever it was started.
 #   ./stop.sh           stop it and say what happened
 #   ./stop.sh --quiet   used by run.sh: say nothing if it was not running
 # Only AeroTwin's own processes are touched, never another app on those ports.
 BACKEND='uvicorn backend.main:app'
-PORTS=(8000 5173)
+PORTS=(6001 5173)
 
 aerotwin_pids() {
   pgrep -f "$BACKEND"

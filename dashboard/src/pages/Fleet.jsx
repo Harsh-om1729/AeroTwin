@@ -25,13 +25,15 @@ function Kpi({ i, label, icon: Icon, accent, value, valueColor = 'var(--text-1)'
   );
 }
 
-function useUtcClock() {
+// Ticks in its own component, so only this chip re-renders each second, not the
+// whole page (radar, cards and charts).
+function UtcClock() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
-  return now.toISOString().slice(11, 19);
+  return <span className="ro-chip clock">{now.toISOString().slice(11, 19)} UTC</span>;
 }
 
 function AircraftCard({ f, i, onOpen }) {
@@ -88,7 +90,6 @@ export default function Fleet({ fleet, results, onOpen }) {
   const count = (d) => fleet.filter((f) => f.decision === d).length;
   const n = fleet.length;
   const s = results?.summary;
-  const utc = useUtcClock();
   const caution = count('CAUTION');
   return (
     <>
@@ -109,7 +110,7 @@ export default function Fleet({ fleet, results, onOpen }) {
             </p>
           )}
           <div className="ro-chips">
-            <span className="ro-chip clock">{utc} UTC</span>
+            <UtcClock />
             <span className="ro-chip go"><span className="dot" />{count('GO')} cleared</span>
             {caution > 0 && <span className="ro-chip caution"><span className="dot" />{caution} caution</span>}
             <span className="ro-chip nogo"><span className="dot" />{count('NO-GO')} grounded</span>

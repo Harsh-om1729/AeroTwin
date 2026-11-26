@@ -1,7 +1,7 @@
 # Presentation Guide: how to demo AeroTwin (≈ 8 minutes)
 
 ## Before the presentation
-1. `cd aero-digital-twin && ./run.sh` and wait for the browser to open at http://localhost:8000.
+1. `cd aero-digital-twin && ./run.sh` and wait for the browser to open at http://localhost:6001.
 2. Do this **once beforehand**. On a fresh clone it generates the seeded dataset (~1 min) and builds the validation
    cache (~3 min); later starts take about 15 s.
 3. Use full-screen browser (Cmd+Ctrl+F). Works offline once started.

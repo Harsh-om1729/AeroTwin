@@ -198,14 +198,14 @@ dashboard's *Model Validation* page. Development numbers on the separate `val_fa
 
 ```bash
 cd aero-digital-twin
-./run.sh            # installs what's missing, builds the dashboard, opens http://localhost:8000
+./run.sh            # installs what's missing, builds the dashboard, opens http://localhost:6001
 ```
 
 On a fresh clone, `run.sh` first generates the seeded dataset (~1 min; byte-identical on every machine) and the first
 start evaluates the 120 test flights (~3 min), cached afterwards. Later starts take about 15 s.
 
-* Dashboard: http://localhost:8000
-* Interactive API docs (Swagger): http://localhost:8000/docs
+* Dashboard: http://localhost:6001
+* Interactive API docs (Swagger): http://localhost:6001/docs
 * Developer mode with hot reload: `./run.sh --dev` → http://localhost:5173
 * Stop everything: `./stop.sh` from the project folder, or Ctrl+C. Forgot? `./run.sh` clears an old copy by itself.
 * Retrain the models: `./run.sh --retrain`

@@ -3,6 +3,8 @@
 // pointer. Writes are batched to one per frame and touch only that card.
 // Fine pointers only, and off when the user prefers reduced motion.
 const SELECTOR = '.fleet-card, .kpi-grid > .glass-tile, .fault-opt, .step4';
+// Backdrop-blurred cards: lift and glare only, no 3D rotation.
+const FLAT = '.fleet-card, .kpi-grid > .glass-tile';
 
 export function installTilt() {
   if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -25,9 +27,12 @@ export function installTilt() {
     const r = el.getBoundingClientRect();
     const px = Math.min(1, Math.max(0, (x - r.left) / r.width));
     const py = Math.min(1, Math.max(0, (y - r.top) / r.height));
-    const max = r.width > 360 ? 4 : 7; // big cards tilt less
-    el.style.setProperty('--rx', `${((0.5 - py) * max).toFixed(2)}deg`);
-    el.style.setProperty('--ry', `${((px - 0.5) * max).toFixed(2)}deg`);
+    // Blurred glass only gets the glare (see the 3D tilt note in index.css)
+    if (!el.matches(FLAT)) {
+      const max = r.width > 360 ? 4 : 7; // big cards tilt less
+      el.style.setProperty('--rx', `${((0.5 - py) * max).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${((px - 0.5) * max).toFixed(2)}deg`);
+    }
     el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
     el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
   };

@@ -293,7 +293,7 @@ Example:
 
 ```json
 {
-  "timestamp": "...",
+  "timestamp": "...", 
   "rpm": 3200,
   "throttle": 0.62,
   "altitude": 8500,

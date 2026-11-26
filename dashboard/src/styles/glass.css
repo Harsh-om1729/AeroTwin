@@ -7,20 +7,20 @@ body { background: var(--bg-0); color: var(--text-1); }
    rose light, so the white glass has something to frost. */
 .app-ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
   background:
-    radial-gradient(820px 640px at -6% 4%, rgba(120, 60, 140, .35), transparent 64%),
-    radial-gradient(900px 700px at 100% 100%, rgba(110, 24, 44, .45), transparent 64%),
-    radial-gradient(700px 520px at 60% 0%, rgba(40, 30, 90, .45), transparent 66%),
-    linear-gradient(150deg, #120d2a, #1a0f2c 45%, #2a0f22 100%);
+    radial-gradient(820px 640px at -6% 4%, rgba(90, 50, 120, .16), transparent 64%),
+    radial-gradient(900px 700px at 100% 100%, rgba(90, 24, 40, .18), transparent 64%),
+    radial-gradient(700px 520px at 60% 0%, rgba(40, 30, 90, .18), transparent 66%),
+    linear-gradient(150deg, #07060b, #09070e 45%, #0d080c 100%);
 }
 /* Matte-glass orbs: fixed, so panels slide over them while scrolling. They
    show sharp in the gaps between surfaces and frosted through the glass. */
-.app-ambient::before { content: ''; position: absolute; inset: 0; opacity: .8;
+.app-ambient::before { content: ''; position: absolute; inset: 0; opacity: .32;
   background:
     radial-gradient(circle min(160px, 26vw) at 90% 14%, #c2549f 0%, #cc7398 50%, #d29a78 99.4%, transparent 100%),
     radial-gradient(circle min(130px, 22vw) at 24% 66%, #8552cf 0%, #a865b6 55%, #c08280 99.4%, transparent 100%),
     radial-gradient(circle min(180px, 30vw) at 76% 96%, #cf6e3c 0%, #d8875c 55%, #dfa27c 99.4%, transparent 100%),
     radial-gradient(circle min(90px, 15vw) at 52% 34%, #c8683c 0%, #d48660 55%, #dca07e 99.2%, transparent 100%); }
-.app-ambient::after { content: ''; position: absolute; inset: 0; opacity: .35;
+.app-ambient::after { content: ''; position: absolute; inset: 0; opacity: .2;
   background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 60% 30%, #000 20%, transparent 75%);

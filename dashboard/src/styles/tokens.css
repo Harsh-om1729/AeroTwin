@@ -5,8 +5,8 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --bg-0: #120b1c;
-  --bg-1: #1b1128;
+  --bg-0: #08060c;
+  --bg-1: #0f0b15;
   /* White frosted glass: a thin white body over the dark canvas, so the orbs
      behind read through the blur. */
   /* Each body is a white veil over a light plum tint, so white text keeps

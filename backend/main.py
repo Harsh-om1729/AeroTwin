@@ -5,7 +5,7 @@ Every number the API returns is computed by the real pipeline
 (healthy physics twin -> residuals -> IF/PCA/LSTM-AE -> fusion -> Health
 Index -> alert -> RUL -> fault diagnosis -> Go/No-Go); nothing is mocked.
 
-    uvicorn backend.main:app --port 8000
+    uvicorn backend.main:app --port 6001
 """
 import asyncio
 import json

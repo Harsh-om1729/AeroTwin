@@ -1,13 +1,13 @@
 #!/bin/bash
 # AeroTwin one-command launcher.
-#   ./run.sh         build (if needed) and serve everything on http://localhost:8000
-#   ./run.sh --dev   backend on :8000 + Vite hot-reload dashboard on :5173
+#   ./run.sh         build (if needed) and serve everything on http://localhost:6001
+#   ./run.sh --dev   backend on :6001 + Vite hot-reload dashboard on :5173
 #   ./run.sh --retrain   retrain the models before starting
 set -e
 cd "$(dirname "$0")"
 
 GREEN='\033[0;32m'; BLUE='\033[0;34m'; YELLOW='\033[1;33m'; NC='\033[0m'
-PORT=8000
+PORT=6001
 
 echo -e "${BLUE}✈  AeroTwin – Aero-Piston Engine Digital Twin${NC}"
 
